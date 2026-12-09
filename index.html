@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Browse a collection of games, find one you like, and jump straight into playing."
+    />
+    <title>Playroom — Find your next game</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f3f1f8;
+        --muted: #a4a2af;
+        --purple: #7653e8;
+        --paper: #050505;
+        --line: #242329;
+        --surface: #111115;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      .topbar {
+        height: 72px;
+        padding: 0 max(6.7vw, calc((100vw - 1200px) / 2));
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(15, 15, 18, 0.92);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--ink);
+        font: 700 20px "Space Grotesk", sans-serif;
+        letter-spacing: -1px;
+        text-decoration: none;
+      }
+
+      .brand-mark, .footer-mark {
+        color: var(--purple);
+        font-size: 25px;
+        line-height: 1;
+      }
+
+      .topbar-note {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #aaa8b3;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #71c79d;
+        box-shadow: 0 0 0 4px #71c79d1c;
+      }
+
+      main {
+        width: min(1050px, 86.6%);
+        margin: 0 auto;
+      }
+
+      .hero {
+        min-height: 365px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        padding: 35px 0 41px;
+      }
+
+      .eyebrow {
+        margin: 0 0 15px;
+        color: var(--purple);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.65px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font: 700 clamp(42px, 5.2vw, 61px)/1.04 "Space Grotesk", sans-serif;
+        letter-spacing: -3.4px;
+      }
+
+      .hero h1 span { color: var(--purple); }
+
+      .hero-description {
+        max-width: 370px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .hero-art {
+        width: 330px;
+        height: 280px;
+        position: absolute;
+        right: 2.5%;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .art-orbit {
+        position: absolute;
+        inset: 20px 35px;
+        border: 1px solid #302946;
+        border-radius: 50%;
+        transform: rotate(-24deg);
+      }
+
+      .orbit-two {
+        inset: 42px 12px;
+        transform: rotate(38deg);
+        border-color: #3a2c25;
+      }
+
+      .art-center {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 103px;
+        height: 103px;
+        display: grid;
+        place-content: center;
+        border-radius: 31px;
+        background: var(--purple);
+        box-shadow: 0 18px 36px #7653e84a;
+        color: white;
+        text-align: center;
+        font: 700 16px/1.2 "Space Grotesk", sans-serif;
+        letter-spacing: 1.4px;
+        transform: translate(-50%, -50%) rotate(-8deg);
+      }
+
+      .art-game {
+        position: absolute;
+        z-index: 1;
+        display: grid;
+        place-content: center;
+        width: 53px;
+        height: 53px;
+        border: 1px solid #2a2931;
+        border-radius: 18px;
+        background: #17171c;
+        box-shadow: 0 9px 22px #00000055;
+        font-size: 24px;
+      }
+
+      .game-one { top: 10px; left: 74px; color: #f0a54b; transform: rotate(-12deg); }
+      .game-two { top: 72px; right: 9px; color: #59bfa6; transform: rotate(10deg); }
+      .game-three { bottom: 17px; left: 75px; color: #ec7185; transform: rotate(9deg); }
+      .game-four { bottom: 64px; right: 27px; color: #7195e9; transform: rotate(-11deg); }
+      .spark { position: absolute; color: #eab354; }
+      .spark-one { top: 35px; right: 57px; font-size: 21px; }
+      .spark-two { bottom: 39px; left: 27px; color: #a68ce9; font-size: 23px; }
+
+      .library { padding: 39px 0 55px; }
+
+      .library-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .library-heading .eyebrow {
+        margin-bottom: 9px;
+        font-size: 9px;
+      }
+
+      .library-heading h2 {
+        margin: 0;
+        font: 700 29px "Space Grotesk", sans-serif;
+        letter-spacing: -1.15px;
+      }
+
+      .heading-period { color: var(--purple); }
+      .game-count { margin: 0 0 5px; color: #aaa8b3; font-size: 12px; }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 22px 0 17px;
+      }
+
+      .search-box {
+        width: min(390px, 100%);
+        height: 46px;
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        border: 1px solid #34323b;
+        border-radius: 9px;
+        background: var(--surface);
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .search-box:focus-within {
+        border-color: #a793ef;
+        box-shadow: 0 0 0 3px #7653e818;
+      }
+
+      .search-box svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: #aaa8b3;
+        stroke-linecap: round;
+        stroke-width: 1.7;
+      }
+
+      .search-box input {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        color: var(--ink);
+        background: transparent;
+        font: 500 12px "DM Sans", sans-serif;
+      }
+
+      .search-box input::placeholder { color: #8e8c98; }
+
+      .search-box kbd {
+        min-width: 21px;
+        padding: 2px 6px;
+        border: 1px solid #34323b;
+        border-radius: 4px;
+        color: #aaa8b3;
+        background: #1a191f;
+        text-align: center;
+        font: 11px "DM Sans", sans-serif;
+      }
+
+      .sort-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #aaa8b3;
+        font-size: 11px;
+      }
+
+      .sort-note span { font-size: 15px; }
+
+      .game-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 13px;
+      }
+
+      .game-card {
+        --accent: #7653e8;
+        min-height: 102px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px;
+        border: 1px solid #29282f;
+        border-radius: 11px;
+        background: var(--surface);
+        color: inherit;
+        text-decoration: none;
+        transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      .game-card:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--accent) 55%, #29282f);
+        box-shadow: 0 9px 22px #00000055;
+      }
+
+      .game-card:focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--accent) 60%, #111115);
+        outline-offset: 3px;
+      }
+
+      .game-thumbnail {
+        flex: 0 0 88px;
+        width: 88px;
+        height: 64px;
+        border-radius: 9px;
+        background: var(--tile);
+        object-fit: cover;
+      }
+
+      .game-info { min-width: 0; flex: 1; }
+
+      .game-info h3 {
+        overflow: hidden;
+        margin: 0;
+        color: #f1eff6;
+        font: 700 13px "Space Grotesk", sans-serif;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .game-info p {
+        overflow: hidden;
+        margin: 6px 0 0;
+        color: #a4a2af;
+        font-size: 10px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .card-arrow {
+        align-self: flex-start;
+        color: #85828f;
+        font-size: 15px;
+        transition: color 160ms ease, transform 160ms ease;
+      }
+
+      .game-card:hover .card-arrow {
+        color: var(--accent);
+        transform: translate(2px, -2px);
+      }
+
+      .empty-state { padding: 48px 16px; text-align: center; }
+      .empty-state > span { color: #b7a9e8; font-size: 31px; }
+      .empty-state h3 { margin: 8px 0 5px; font: 700 16px "Space Grotesk", sans-serif; }
+      .empty-state p { margin: 0; color: var(--muted); font-size: 12px; }
+
+      .game-dialog {
+        width: min(1100px, 94vw);
+        max-width: none;
+        max-height: 92vh;
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid #34323b;
+        border-radius: 14px;
+        background: #111115;
+        color: var(--ink);
+      }
+
+      .game-dialog::backdrop { background: #000000d9; }
+
+      .player-heading {
+        min-height: 64px;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .player-heading h2 {
+        margin: 0;
+        font: 700 17px "Space Grotesk", sans-serif;
+      }
+
+      .player-heading p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .player-actions { display: flex; align-items: center; gap: 10px; }
+
+      .player-link, .player-close {
+        min-height: 34px;
+        padding: 0 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #393741;
+        border-radius: 7px;
+        background: #1b1a20;
+        color: #e7e4ee;
+        font: 600 11px "DM Sans", sans-serif;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .player-close { width: 34px; padding: 0; font-size: 17px; }
+
+      .player-frame {
+        width: 100%;
+        height: min(72vh, 720px);
+        min-height: 300px;
+        display: block;
+        border: 0;
+        background: #050505;
+      }
+
+      .player-note {
+        margin: 0;
+        padding: 10px 18px;
+        border-top: 1px solid #29282f;
+        color: #aaa8b3;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .footer {
+        min-height: 69px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        color: #a4a2af;
+        font-size: 10px;
+      }
+
+      .footer > span:first-child { display: flex; align-items: center; gap: 7px; }
+      .footer-mark { font-size: 16px; }
+      [hidden] { display: none !important; }
+
+      @media (max-width: 760px) {
+        .hero-art { right: -85px; opacity: 0.5; }
+        .hero-copy { padding-right: 60px; }
+        .hero h1 { font-size: clamp(42px, 8vw, 58px); }
+        .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 520px) {
+        .topbar { height: 62px; padding: 0 7%; }
+        .topbar-note { font-size: 10px; }
+        main { width: 86%; }
+        .hero { min-height: 310px; }
+        .hero-art { right: -160px; opacity: 0.25; }
+        .hero-copy { padding-right: 0; }
+        .hero h1 { letter-spacing: -2.5px; }
+        .hero-description { max-width: 280px; font-size: 13px; }
+        .library { padding-top: 31px; }
+        .library-heading h2 { font-size: 24px; }
+        .game-grid { grid-template-columns: 1fr; gap: 10px; }
+        .game-card { min-height: 88px; }
+        .game-dialog { width: 100vw; max-height: 100vh; border-radius: 0; }
+        .player-heading { padding: 10px 12px; }
+        .player-heading p { max-width: 190px; line-height: 1.4; }
+        .player-link { padding: 0 8px; }
+        .player-frame { height: 70vh; min-height: 240px; }
+        .footer { gap: 12px; font-size: 9px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Playroom home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>playroom</span>
+      </a>
+      <span class="topbar-note"><span class="live-dot"></span> Your next break starts here</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true">✦</span> THE ARCADE, ALL IN ONE PLACE</p>
+          <h1 id="page-title">A little play<br />goes a <span>long way.</span></h1>
+          <p class="hero-description">
+            Pick a favorite, find something new, and jump right into the fun.
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="spark spark-one">✦</span>
+          <span class="spark spark-two">✳</span>
+          <span class="art-orbit orbit-one"></span>
+          <span class="art-orbit orbit-two"></span>
+          <span class="art-game game-one">♟</span>
+          <span class="art-game game-two">⌁</span>
+          <span class="art-game game-three">▦</span>
+          <span class="art-game game-four">◉</span>
+          <span class="art-center">PLAY<br />MORE</span>
+        </div>
+      </section>
+
+      <section class="library" aria-labelledby="library-title">
+        <div class="library-heading">
+          <div>
+            <p class="eyebrow">THE GAME LIBRARY</p>
+            <h2 id="library-title">Choose your game<span class="heading-period">.</span></h2>
+          </div>
+          <p class="game-count" id="game-count" aria-live="polite"></p>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box" for="game-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 4.2 4.2"></path>
+            </svg>
+            <input
+              id="game-search"
+              type="search"
+              placeholder="Search games..."
+              autocomplete="off"
+              aria-controls="game-grid"
+            />
+            <kbd>/</kbd>
+          </label>
+          <span class="sort-note"><span aria-hidden="true">↕</span> A–Z</span>
+        </div>
+
+        <div id="game-grid" class="game-grid" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h3>No games found</h3>
+          <p>Try another title or check your spelling.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span><span class="footer-mark" aria-hidden="true">✳</span> Made for the love of play.</span>
+        <span>Choose a game to play right here.</span>
+      </footer>
+    </main>
+  <dialog class="game-dialog" id="game-dialog" aria-labelledby="player-title">
+    <div class="player-heading">
+      <div>
+        <h2 id="player-title"></h2>
+        <p>Playing inside Playroom</p>
+      </div>
+      <div class="player-actions">
+        <a class="player-link" id="player-link" target="_blank" rel="noopener noreferrer">Open game site ↗</a>
+        <button class="player-close" id="player-close" type="button" aria-label="Close game">×</button>
+      </div>
+    </div>
+    <iframe
+      class="player-frame"
+      id="player-frame"
+      title="Game player"
+      allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+    <p class="player-note">
+      Some game sites block in-page play. If the game does not load, use “Open game site” above.
+    </p>
+  </dialog>
+  <script>
+    const games = [
+      { name: "2048", category: "Puzzle", icon: "▦", accent: "#bd812c", tile: "#fff2df", url: "https://play2048.co/" },
+      { name: "Agar.io", category: "Multiplayer", icon: "◉", accent: "#438bc7", tile: "#e5f4ff", url: "https://agar.io/" },
+      { name: "Chess", category: "Strategy", icon: "♟", accent: "#637e55", tile: "#eaf3e4", url: "https://www.chess.com/play" },
+      { name: "Cookie Clicker", category: "Casual", icon: "●", accent: "#bd7049", tile: "#fff0e7", url: "https://orteil.dashnet.org/cookieclicker/" },
+      { name: "GeoGuessr", category: "Trivia", icon: "⌖", accent: "#51a08a", tile: "#e5f5ee", url: "https://www.geoguessr.com/" },
+      { name: "Little Alchemy 2", category: "Puzzle", icon: "✧", accent: "#9772d4", tile: "#f1e9ff", url: "https://littlealchemy2.com/" },
+      { name: "Minecraft Classic", category: "Sandbox", icon: "▧", accent: "#63964e", tile: "#eaf4e5", url: "https://classic.minecraft.net/" },
+      { name: "Slither.io", category: "Arcade", icon: "〰", accent: "#d56c72", tile: "#ffeaec", url: "https://slither.io/" },
+      { name: "Solitaire", category: "Cards", icon: "♡", accent: "#d85d78", tile: "#ffebef", url: "https://www.google.com/logos/fnbx/solitaire/" },
+      { name: "Sudoku", category: "Puzzle", icon: "▦", accent: "#607fc3", tile: "#eaf0ff", url: "https://sudoku.com/" },
+      { name: "Tetris", category: "Arcade", icon: "▰", accent: "#7957cc", tile: "#f0eaff", url: "https://tetris.com/play-tetris" },
+      { name: "Wordle", category: "Word", icon: "W", accent: "#6b9a64", tile: "#edf5e9", url: "https://www.nytimes.com/games/wordle/index.html" },
+    ];
+
+    const gameGrid = document.querySelector("#game-grid");
+    const searchInput = document.querySelector("#game-search");
+    const gameCount = document.querySelector("#game-count");
+    const emptyState = document.querySelector("#empty-state");
+    const gameDialog = document.querySelector("#game-dialog");
+    const playerTitle = document.querySelector("#player-title");
+    const playerFrame = document.querySelector("#player-frame");
+    const playerLink = document.querySelector("#player-link");
+    const playerClose = document.querySelector("#player-close");
+
+    function createThumbnail(game) {
+      const artwork = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 110">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="${game.accent}"/>
+              <stop offset="1" stop-color="#16131f"/>
+            </linearGradient>
+          </defs>
+          <rect width="180" height="110" rx="14" fill="url(#bg)"/>
+          <circle cx="145" cy="24" r="31" fill="#ffffff" opacity=".12"/>
+          <circle cx="27" cy="91" r="38" fill="#000000" opacity=".12"/>
+          <path d="M0 76 Q48 48 94 82 T180 62 V110 H0Z" fill="#000000" opacity=".18"/>
+          <text x="90" y="64" fill="#ffffff" text-anchor="middle"
+            font-family="Arial,sans-serif" font-size="46" font-weight="700">${game.icon}</text>
+          <text x="12" y="100" fill="#ffffff" font-family="Arial,sans-serif"
+            font-size="11" font-weight="700">${game.name}</text>
+        </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(artwork)}`;
+    }
+
+    function playGame(game) {
+      playerTitle.textContent = game.name;
+      playerFrame.title = `${game.name} game`;
+      playerFrame.src = game.url;
+      playerLink.href = game.url;
+      gameDialog.showModal();
+    }
+
+    function renderGames(query = "") {
+      const search = query.trim().toLocaleLowerCase();
+      const filteredGames = games
+        .filter((game) => `${game.name} ${game.category}`.toLocaleLowerCase().includes(search))
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+      gameGrid.replaceChildren(
+        ...filteredGames.map((game) => {
+          const card = document.createElement("a");
+          card.className = "game-card";
+          card.href = game.url;
+          card.style.setProperty("--accent", game.accent);
+          card.style.setProperty("--tile", game.tile);
+          card.setAttribute("aria-label", `Play ${game.name} inside Playroom`);
+
+          const thumbnail = document.createElement("img");
+          thumbnail.className = "game-thumbnail";
+          thumbnail.src = createThumbnail(game);
+          thumbnail.alt = "";
+          thumbnail.setAttribute("aria-hidden", "true");
+
+          const info = document.createElement("span");
+          info.className = "game-info";
+          const title = document.createElement("h3");
+          title.textContent = game.name;
+          const category = document.createElement("p");
+          category.textContent = game.category;
+          info.append(title, category);
+
+          const arrow = document.createElement("span");
+          arrow.className = "card-arrow";
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "▶";
+
+          card.append(thumbnail, info, arrow);
+          card.addEventListener("click", (event) => {
+            event.preventDefault();
+            playGame(game);
+          });
+          return card;
+        }),
+      );
+
+      gameCount.textContent = `${filteredGames.length} ${filteredGames.length === 1 ? "game" : "games"}`;
+      emptyState.hidden = filteredGames.length !== 0;
+    }
+
+    searchInput.addEventListener("input", (event) => {
+      renderGames(event.currentTarget.value);
+    });
+
+    playerClose.addEventListener("click", () => gameDialog.close());
+    gameDialog.addEventListener("close", () => {
+      playerFrame.removeAttribute("src");
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    renderGames();
+  </script>
+  </body>
+</html>
